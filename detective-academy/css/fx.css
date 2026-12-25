@@ -1,0 +1,60 @@
+/* Yon menyu: kengroq oraliq */
+.side{padding:1rem .75rem;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.side a,.side button{margin-bottom:.35rem;padding:.56rem .85rem;border-radius:0 4px 4px 0;border:1px solid transparent;border-left:3px solid transparent}
+.side a:hover,.side button:hover{border-color:var(--line);padding-left:1.15rem}
+.side a.active{border-color:var(--line);border-left-color:var(--gold);box-shadow:0 0 18px rgba(182,154,100,.22)}
+.side .grp{font:italic 500 1rem var(--serif);color:var(--gold);opacity:.8;margin:1rem .5rem .5rem;padding-bottom:.2rem;border-bottom:1px solid var(--line)}
+.collapsed .side .grp{font-size:0;margin:.8rem .3rem}
+.collapsed .side{padding-inline:.45rem}
+.side.enter a{animation:menuIn .5s ease backwards;animation-delay:calc(var(--i,0)*45ms)}
+@keyframes menuIn{from{opacity:0;transform:translateX(-24px)}}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.sr:focus+*,label[for=pa]:focus-within{outline:2px solid var(--ivory)}
+/* Kartalar navbat bilan chiqadi */
+[data-view] .grid>*,[data-view] .timeline>li{animation:cardIn .6s cubic-bezier(.2,.8,.2,1) backwards}
+[data-view] .grid>:nth-child(2),.timeline>li:nth-child(2){animation-delay:.08s}[data-view] .grid>:nth-child(3),.timeline>li:nth-child(3){animation-delay:.16s}
+[data-view] .grid>:nth-child(4),.timeline>li:nth-child(4){animation-delay:.24s}[data-view] .grid>:nth-child(5),.timeline>li:nth-child(5){animation-delay:.32s}[data-view] .grid>:nth-child(n+6){animation-delay:.4s}
+@keyframes cardIn{from{opacity:0;transform:translateY(40px) rotateX(-25deg) scale(.94)}}
+[data-view] h1,.section>h2{background:linear-gradient(100deg,var(--ivory) 40%,#ffd98a 50%,var(--ivory) 60%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 6s linear infinite;padding-bottom:.1em}
+@keyframes shine{from{background-position:100% 0}to{background-position:-150% 0}}
+/* Sichqonchaga ergashuvchi yorug‘lik va 3D egilish */
+.card.hover{overflow:hidden}
+.card.hover::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(260px circle at var(--mx,50%) var(--my,50%),rgba(255,214,140,.22),transparent 65%)}
+.card.hover:hover::after{opacity:1}
+.ripple{position:fixed;z-index:210;width:14px;height:14px;margin:-7px;border:2px solid #ffd98a;border-radius:50%;pointer-events:none;animation:ripple .65s ease-out forwards}
+@keyframes ripple{to{transform:scale(9);opacity:0}}
+.dust{position:fixed;z-index:190;width:5px;height:5px;border-radius:50%;background:#ffd98a;box-shadow:0 0 8px 2px rgba(255,205,110,.7);pointer-events:none;animation:dust .8s ease-out forwards}
+@keyframes dust{to{transform:translate(var(--dx),26px) scale(0);opacity:0}}
+/* Sahifa almashganda kitob muqovasi */
+#curtain{position:fixed;inset:0;z-index:180;pointer-events:none;visibility:hidden}
+#curtain::before,#curtain::after{content:"";position:absolute;top:0;bottom:0;width:50.5%;background:repeating-linear-gradient(90deg,#2a1c18 0 22px,#30231F 22px 44px)}
+#curtain::before{left:0;border-right:3px solid var(--gold);transform-origin:left}
+#curtain::after{right:0;border-left:3px solid var(--gold);transform-origin:right}
+#curtain.go{visibility:visible}
+#curtain.go::before,#curtain.go::after{animation:cover .65s cubic-bezier(.7,0,.3,1) forwards}
+@keyframes cover{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* Fonar o‘yini */
+.hero .dark{position:absolute;inset:0;z-index:6;pointer-events:none;opacity:0;transition:opacity .5s;background:radial-gradient(circle 150px at var(--tx,50%) var(--ty,40%),rgba(255,220,150,.08),rgba(3,5,4,.965) 100%)}
+.hero.torch .dark{opacity:1}
+.clue-hide{position:absolute;z-index:5;width:64px;height:64px;display:none;place-items:center;background:var(--burg);border:2px solid var(--gold);border-radius:50%;cursor:pointer}
+.hero.torch .clue-hide{display:grid}
+.clue-hide.found{background:#2f5a3f;animation:pop .5s;z-index:7}
+.hero.torch [data-torch]{position:relative;z-index:7}
+/* Muhr, yutuq, papka, buyumlar */
+.stamp{float:right;border:4px double var(--burg);color:var(--burg);font:700 1.5rem var(--title);padding:.2rem .9rem;transform:rotate(-9deg);animation:stamp .6s .3s cubic-bezier(.2,1.6,.4,1) backwards}
+@keyframes stamp{from{transform:rotate(12deg) scale(3);opacity:0}}
+.unlock .seal{animation:seal 1s cubic-bezier(.2,1.4,.4,1),pulse 1.8s 1s infinite}
+@keyframes seal{from{transform:rotate(-720deg) scale(0)}}
+.file{box-shadow:0 8px 18px #0006;perspective:600px}
+.file:hover::before{transform:rotateX(-38deg);transform-origin:bottom;transition:transform .3s}
+.file:hover{box-shadow:0 18px 30px #0008}
+.map g[role=button]{transition:transform .3s}
+.map g[role=button]:hover,.map g[role=button]:focus{transform:translateY(-9px)}
+.map>path{animation:march 1.4s linear infinite}
+@keyframes march{to{stroke-dashoffset:-28}}
+.opt{animation:menuIn .4s ease backwards}.opt:nth-of-type(2){animation-delay:.07s}.opt:nth-of-type(3){animation-delay:.14s}.opt:nth-of-type(4){animation-delay:.21s}
+.opt.ok{animation:good .6s}.opt.no{animation:shake .45s}
+@keyframes good{40%{transform:scale(1.04);box-shadow:0 0 28px #8fd0a0}}
+@keyframes shake{20%,60%{transform:translateX(-9px)}40%,80%{transform:translateX(9px)}}
+body.calm #curtain,body.calm .dust,body.calm .ripple{display:none}
+body.calm [data-view] *{animation-duration:.01ms!important}

@@ -1,0 +1,42 @@
+/* Barcha ishlar, ismlar va hujjatlar to‘qima. */
+DA.seed.cases = [
+{ id: 'k1', title: 'Yo‘qolgan qo‘lyozma', level: 1, xp: 0,
+  overview: 'Juma kuni kechqurun akademiya kutubxonasining o‘qish zalidan XIX asr uslubidagi qo‘lyozma g‘oyib bo‘ldi. Soat 17:30 da u vitrinada edi, 19:00 da yo‘q. Qo‘lyozma qayerda va nima uchun?',
+  details: {
+   characters: [['Nodira Karimova','Kutubxonachi','Tartibli, ammo kechqurun ko‘zoynaksiz ishlaydi.'],['Jasur Aliyev','Aspirant','Qo‘lyozma ustida ilmiy ish yozadi.'],['Kamola Rahimova','Restavrator','Qo‘lyozmalar saqlanishiga mas’ul.']],
+   statements: [['Nodira','18:10 atrofida kulrang xalatli kimdir zalga kirdi. Menimcha, Jasur edi.'],['Jasur','17:45 da chiqib, avtobusga shoshildim va qaytmadim.'],['Kamola','Soat 17:00 dan keyin o‘qish zaliga umuman kirmadim.']],
+   timeline: [['17:30','Qo‘lyozma vitrinada (Nodira qaydi).'],['17:45','Jasur chiqish daftariga imzo chekdi.'],['18:08','Zal eshigi Kamolaning kartasi bilan ochildi.'],['18:15','Restavratsiya xonasida namlik kamerasi ishga tushdi.'],['19:00','Vitrina bo‘shligi aniqlandi.']],
+   documents: [['Eshik jurnali','18:08 — karta: K. Rahimova. 18:11 — eshik yopildi. Boshqa kirish qayd etilmagan.'],['Avtobus chiptasi','Jasurning chiptasi: 17:52, akademiyadan 3 bekat narida.'],['Kamera daftari','18:15 — kamera yoqildi. Rejim: qog‘oz, past namlik. “Ko‘chirish daftari” to‘ldirilmagan.'],['Nodira xati','“Vitrina ichidagi namlik ko‘rsatkichi bugun me’yordan yuqori edi” — soat 16:00 da Kamolaga yuborilgan.']],
+   clues: ['Vitrina qulfi buzilmagan, kalit bilan ochilgan.','Vitrina yonida bitta oq paxta qo‘lqop qoldiqlari bor.','Restavratorlar kulrang xalat kiyadi.','Namlik kamerasi oynasi ichkaridan yopilgan.'],
+   facts: [['Eshik 18:08 da Kamola kartasi bilan ochilgan','fakt'],['Kulrang xalatli odam Jasur bo‘lgan','taxmin'],['Vitrina qulfi buzilmagan','fakt'],['Qo‘lyozma o‘g‘irlangan','taxmin']],
+   contradiction: 2,
+   conclusions: ['Jasur qaytib kelib, qo‘lyozmani ilmiy ishi uchun olib ketgan.','Kamola namlikdan saqlash uchun qo‘lyozmani kameraga olib o‘tgan, ammo daftarga yozishni unutgan.','Nodira qo‘lyozmani boshqa javonga qo‘yib yuborgan.','Begona odam vitrinani buzib kirgan.'],
+   answer: 1, key: [0, 2, 3],
+   solution: 'Eshik jurnali Kamolaning “kirmadim” degan gapiga zid. Namlik haqidagi xat sabab beradi, 18:15 dagi kamera yozuvi esa harakatni ko‘rsatadi. Jasurning ketgani chipta bilan qo‘llanadi. Bu o‘g‘irlik emas — qayd etilmagan ko‘chirish.' } },
+{ id: 'k2', title: 'To‘xtagan soat', level: 2, xp: 60,
+  overview: 'Ertalab astronomiya xonasidagi vitrina oynasi singan holda topildi. Devordagi soat 9:15 ni ko‘rsatib to‘xtagan. Ko‘pchilik hodisa 21:15 da bo‘lgan deb o‘ylaydi. Aslida nima bo‘lgan?',
+  details: {
+   characters: [['Sardor Yusupov','Talaba','To‘garakning faol a’zosi.'],['Bekzod Tursunov','Laborant','Kechqurun jihozlarni yig‘adi.'],['Gulnora opa','Qorovul','Har kuni aylanma qiladi.']],
+   statements: [['Sardor','Oyna 21:15 da singan, soat ham o‘sha payt to‘xtagan-ku.'],['Bekzod','Ma’ruzada 22:10 gacha bo‘ldim, xonaga kirmadim.'],['Gulnora opa','22:00 dagi aylanmada oyna butun edi.']],
+   timeline: [['09:15','Soat ta’mir uchun to‘xtatilgan.'],['20:00','Ma’ruza boshlandi.'],['22:00','Qorovul aylanmasi: hammasi joyida.'],['22:10','Ma’ruza tugadi.'],['22:40','Kuchli shamol va yomg‘ir boshlandi.']],
+   documents: [['Ta’mir qaydnomasi','“Soat mexanizmi 09:15 da to‘xtatildi. Ehtiyot qism kutilmoqda.”'],['Ob-havo daftari','22:40 — shamol kuchaydi, tezligi 24 m/s gacha.'],['Xo‘jalik arizasi','Bir hafta oldin: “Astronomiya xonasi derazasining ilgagi bo‘sh.”'],['Ma’ruza ro‘yxati','Bekzod: 20:00–22:10 qatnashgan.']],
+   clues: ['Deraza ochiq, ilgagi qiyshaygan.','Deraza ostida suv ko‘lmagi bor, loy izlari yo‘q.','Parda tayog‘i singan vitrina ustida yotibdi.','Vitrinadagi asboblarning hammasi joyida.'],
+   facts: [['Gulnora opa 22:00 da oyna butun ekanini aytgan','fakt'],['Soat oyna singan paytda to‘xtagan','taxmin'],['Deraza ostida suv bor','fakt'],['Kimdir derazadan kirgan','taxmin']],
+   contradiction: 0,
+   conclusions: ['Bekzod ma’ruzadan keyin vitrinani tasodifan sindirgan.','21:15 da Sardor oynani sindirgan.','Shamol bo‘sh ilgakli derazani ochgan, parda tayog‘i vitrina ustiga qulagan.','Kimdir asbob olish uchun derazadan kirgan.'],
+   answer: 2, key: [0, 1, 2],
+   solution: 'Soat ertalabdan to‘xtagan, demak u vaqt dalili emas. Oyna 22:00 da butun edi. Bo‘sh ilgak, 22:40 dagi shamol, ko‘lmak va parda tayog‘i bitta izchil izoh beradi. Hech narsa olinmagan.' } },
+{ id: 'k3', title: 'Arxivdagi g‘alati maktub', level: 3, xp: 150,
+  overview: 'Arxiv katalogida “1890-yil maktubi” paydo bo‘ldi. Matnda esa “metro bekati yonida uchrashamiz” degan jumla bor. Toshkent metrosi 1977-yilda ochilgan. Maktub qayerdan kelgan?',
+  details: {
+   characters: [['Rustam aka','Arxivchi','Katalog uchun mas’ul.'],['Dilshod Ergashev','Ko‘ngilli','Qutilarni saralashga yordam beradi.'],['Malika Sodiqova','Teatr to‘garagi rahbari','Tarixiy spektakl tayyorlayapti.']],
+   statements: [['Rustam aka','Maktub qadimgi ko‘rinadi, qog‘ozi sarg‘aygan. Demak, asl.'],['Dilshod','Men faqat arxiv fondidagi 3-qutini saraladim, boshqasiga tegmadim.'],['Malika','Rekvizit maktublarimizni choy bilan bo‘yab sarg‘aytiramiz. Qutimiz seshanba kuni yo‘qolib, chorshanba topildi.']],
+   timeline: [['Dushanba','Teatr qutisi vaqtincha arxiv xonasiga qo‘yildi.'],['Seshanba','Dilshod qutilarni saraladi.'],['Seshanba','Maktub katalogga kiritildi.'],['Chorshanba','Teatr qutisi topildi, bir maktub yetishmadi.']],
+   documents: [['Rekvizit ro‘yxati','7-band: “Qahramonning maktubi, 1890-yil” — 1 dona.'],['Qog‘oz ekspertizasi','Qog‘ozda zamonaviy zavod belgisi va printer bo‘yog‘i.'],['Katalog yozuvi','Maktub: “3-quti”. Kirim dalolatnomasi raqami bo‘sh qoldirilgan.'],['Xona rejasi','Seshanba kuni teatr qutisi 3-qutining ustida turgan.']],
+   clues: ['Maktub chetida choy dog‘iga o‘xshash bir tekis rang.','Matnda metro bekati tilga olingan.','Teatr qutisida yorliq yo‘q edi.','Katalogdagi boshqa 3-quti hujjatlarining barchasida kirim raqami bor.'],
+   facts: [['Qog‘ozda zamonaviy zavod belgisi bor','fakt'],['Sarg‘aygani uchun maktub qadimiy','taxmin'],['Kirim raqami bo‘sh','fakt'],['Dilshod ataylab soxta hujjat qo‘shgan','taxmin']],
+   contradiction: 0,
+   conclusions: ['Dilshod arxivni aldash uchun maktub yasagan.','Maktub asl, metro jumlasini keyin kimdir qo‘shgan.','Teatr rekviziti ustma-ust turgan qutilar sabab adashib katalogga kirgan.','Rustam aka katalog sonini oshirish uchun yozgan.'],
+   answer: 2, key: [0, 1, 2],
+   solution: 'Rang yoshni isbotlamaydi: zamonaviy qog‘oz va metro jumlasi asllikni rad etadi. Rekvizit ro‘yxati, yetishmayotgan nusxa va ustma-ust qutilar tasodifiy aralashishni ko‘rsatadi. Qasd haqida dalil yo‘q, shuning uchun hech kimni ayblab bo‘lmaydi.' } }
+];
